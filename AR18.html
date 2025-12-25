@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+UTF-8
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهمية اللغة العربية وفضلها - فهد العميم</title>
+    <!-- استيراد خط تجوال من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- استيراد أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #006d5b; /* أخضر إسلامي */
+            --secondary-color: #c5a059; /* ذهبي رملي */
+            --text-light: #f9f9f9;
+            --text-dark: #333;
+            --bg-gradient: linear-gradient(135deg, #fdfbf7 0%, #e8e8e8 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        /* حاوية الشرائح */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            pointer-events: none; /* لمنع التفاعل مع الشرائح المخفية */
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        /* تصميم النصوص */
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: 900;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 800px;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        /* تنسيق معلومات الطالب */
+        .info-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .info-box p {
+            margin: 5px 0;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .info-label {
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
+
+        .quran-verse {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            background-color: rgba(197, 160, 89, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 5px solid var(--secondary-color);
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .quran-verse::before {
+            content: '❝';
+            font-size: 3rem;
+            color: var(--secondary-color);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            opacity: 0.5;
+        }
+
+        /* القوائم والنقاط */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* أزرار التحكم */
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        button.nav-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,109,91,0.3);
+        }
+
+        button.nav-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        /* مؤشر التقدم */
+        .progress-dots {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* زخرفة خلفية */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--secondary-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            p { font-size: 1.1rem; padding: 0 15px; }
+            .quran-verse { font-size: 1.3rem; padding: 15px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .info-box { padding: 10px; width: 90%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <div class="slider-container">
+
+        <!-- الشريحة 1: العنوان والمعلومات -->
+        <div class="slide active" id="slide-1">
+            <div style="font-size: 3.5rem; color: var(--secondary-color); margin-bottom: 15px;">
+                <i class="fas fa-language"></i>
+            </div>
+            <h1>اللغة العربية</h1>
+            <h2 style="border:none; font-size: 1.8rem; color: #666;">هوية الأمة ولسان القرآن</h2>
+            
+            <div class="info-box">
+                <p><span class="info-label">إعداد الطالب:</span> فهد العميم</p>
+                <p><span class="info-label">الصف:</span> 10/1</p>
+                <p><span class="info-label">إشراف المعلم:</span> أ/ صبري البحيري</p>
+            </div>
+            
+            <div style="margin-top: 25px; font-size: 0.9rem; color: #888;">اضغط على الأسهم للتنقل</div>
+        </div>
+
+        <!-- الشريحة 2: لغة القرآن -->
+        <div class="slide" id="slide-2">
+            <div class="feature-icon"><i class="fas fa-quran"></i></div>
+            <h2>لغة القرآن الكريم</h2>
+            <p>أعظم شرف للغة العربية هو اختيار الله سبحانه وتعالى لها لتكون وعاءً لكتابه الكريم.</p>
+            <div class="quran-verse">
+                { إِنَّا أَنْزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَعَلَّكُمْ تَعْقِلُونَ }
+                <br>
+                <span style="font-size: 1rem; color: #666; display: block; margin-top: 10px;">- سورة يوسف: 2</span>
+            </div>
+            <p>لا تصح الصلاة في الإسلام إلا بها، وهي مفتاح التفقه في الدين وفهم الشريعة.</p>
+        </div>
+
+        <!-- الشريحة 3: الخصائص اللغوية -->
+        <div class="slide" id="slide-3">
+            <div class="feature-icon"><i class="fas fa-pen-nib"></i></div>
+            <h2>خصائصها الفريدة</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><i class="fas fa-infinity" style="color:var(--secondary-color)"></i> الثراء اللفظي</h3>
+                    <p style="font-size: 1rem; margin-top:10px;">أكثر من 12 مليون مفردة، مما يمنحها دقة هائلة في التعبير والتصوير.</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-music" style="color:var(--secondary-color)"></i> الإيجاز والبلاغة</h3>
+                    <p style="font-size: 1rem; margin-top:10px;">قدرة عجيبة على التعبير عن المعاني الكثيرة بألفاظ قليلة (جوامع الكلم).</p>
+                </div>
+                <div class="feature-card">
+                    <h3><i class="fas fa-tree" style="color:var(--secondary-color)"></i> الاشتقاق</h3>
+                    <p style="font-size: 1rem; margin-top:10px;">توليد مئات الكلمات من جذر لغوي واحد، مما يجعله لغة متجددة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الشريحة 4 (جديدة): حقائق مدهشة -->
+        <div class="slide" id="slide-4">
+            <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+            <h2>حقائق مدهشة</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>لغة الضاد</h3>
+                    <p style="font-size: 1rem; margin-top:10px;">اللغة الوحيدة في العالم التي تحتوي على حرف "الضاد" وتتميز بمخارج حروف دقيقة.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>الأقدمية</h3>
+                    <p style="font-size: 1rem; margin-top:10px;">من أقدم اللغات السامية التي لا تزال محتفظة بخصائصها وتراكيبها منذ أكثر من 1500 عام.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>الانتشار</h3>
+                    <p style="font-size: 1rem; margin-top:10px;">لغة رسمية في 22 دولة، ويتحدث بها أكثر من 467 مليون نسمة حول العالم.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الشريحة 5: البعد الحضاري -->
+        <div class="slide" id="slide-5">
+            <div class="feature-icon"><i class="fas fa-globe-asia"></i></div>
+            <h2>البعد الحضاري</h2>
+            <p>كانت العربية لغة العلوم والطب والفلك لقرون طويلة، وحفظت تراث البشرية.</p>
+            <ul style="text-align: right; list-style: none; max-width: 600px; margin: 0 auto; font-size: 1.3rem;">
+                <li style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-left: 10px;"></i> المصطلحات العربية موجودة في الإسبانية والإنجليزية والتركية.</li>
+                <li style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-left: 10px;"></i> اعتمدت الأمم المتحدة يوم 18 ديسمبر يوماً عالمياً للغة العربية.</li>
+                <li style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color: var(--secondary-color); margin-left: 10px;"></i> تتميز بفن "الخط العربي" الذي يعتبر أيقونة بصرية عالمية.</li>
+            </ul>
+        </div>
+
+        <!-- الشريحة 6: واجبنا -->
+        <div class="slide" id="slide-6">
+            <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <h2>واجبنا تجاهها</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>الاعتزاز بالهوية</h3>
+                    <p style="font-size: 1rem;">التحدث بالفصحى المبسطة وتجنب الكلمات الأجنبية غير الضرورية في حديثنا.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>القراءة المستمرة</h3>
+                    <p style="font-size: 1rem;">القراءة في الأدب والشعر العربي لتقوية الملكة اللغوية والذائقة الأدبية.</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; font-weight: bold; color: var(--primary-color);">
+                "لغتي هويتي.. وبها أسمو وأرتقي"
+            </div>
+        </div>
+
+        <!-- الشريحة 7: النهاية -->
+        <div class="slide" id="slide-7">
+            <h1>شكراً لكم</h1>
+            <div class="info-box">
+                <p>إعداد الطالب: فهد العميم</p>
+                <p>الصف: 10/1</p>
+            </div>
+            <div style="margin-top: 40px;">
+                <button onclick="goToSlide(0)" style="background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); padding: 10px 20px; border-radius: 25px; cursor: pointer; font-family: inherit; font-weight: bold;">
+                    <i class="fas fa-redo"></i> إعادة العرض
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- نقاط التقدم -->
+    <div class="progress-dots" id="dots-container">
+        <!-- سيتم إنشاؤها بالجافاسكريبت -->
+    </div>
+
+    <!-- أزرار التحكم -->
+    <div class="controls">
+        <button class="nav-btn" onclick="prevSlide()" title="السابق">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="nav-btn" onclick="nextSlide()" title="التالي">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dots-container');
+        let currentSlide = 0;
+
+        // إنشاء نقاط التقدم
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                dots[index].classList.remove('active');
+            });
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlides();
+        }
+
+        // دعم لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') nextSlide();
+            if (e.key === 'ArrowRight') prevSlide();
+        });
+
+    </script>
+</body>
+</html>
